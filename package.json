@@ -30,10 +30,10 @@
     "eslint-plugin-import": "^2.32.0",
     "prettier": "^1.16.4",
     "rollup": "^2.80.0",
-    "rollup-plugin-babel": "^4.3.2",
+    "rollup-plugin-babel": "^4.4.0",
     "rollup-plugin-node-resolve": "^5.2.0",
     "rollup-plugin-terser": "^5.1.1",
-    "rollup-plugin-typescript2": "^0.24.0",
+    "rollup-plugin-typescript2": "^0.37.0",
     "rollup-plugin-uglify": "^6.0.2",
     "typescript": "^3.6.2"
   },
@@ -44,6 +44,7 @@
     "rollup": "rollup -c"
   },
   "resolutions": {
-    "minimist": "^1.2.8"
+    "minimist": "^1.2.8",
+    "tmp": "0.2.6"
   }
 }
