@@ -30,9 +30,9 @@ export interface LovelaceCardConfig {
 
 const addFromAction = (entities: Set<string>, actionConfig: ActionConfig) => {
   if (
-    actionConfig.action !== "call-service" ||
-    !actionConfig.service_data ||
-    !actionConfig.service_data.entity_id
+    actionConfig.action !== "call-service"
+    || !actionConfig.service_data
+    || !actionConfig.service_data.entity_id
   ) {
     return;
   }
@@ -40,9 +40,9 @@ const addFromAction = (entities: Set<string>, actionConfig: ActionConfig) => {
   if (!Array.isArray(entityIds)) {
     entityIds = [entityIds];
   }
-  for (const entityId of entityIds) {
+  entityIds.forEach((entityId: string) => {
     entities.add(entityId);
-  }
+  });
 };
 
 const addEntityId = (entities: Set<string>, entity) => {
@@ -70,25 +70,25 @@ const addEntities = (entities, obj) => {
     addEntityId(entities, obj.entity);
   }
   if (obj.entities) {
-    obj.entities.forEach(entity => addEntityId(entities, entity));
+    obj.entities.forEach((entity) => addEntityId(entities, entity));
   }
   if (obj.card) {
     addEntities(entities, obj.card);
   }
   if (obj.cards) {
-    obj.cards.forEach(card => addEntities(entities, card));
+    obj.cards.forEach((card) => addEntities(entities, card));
   }
   if (obj.elements) {
-    obj.elements.forEach(card => addEntities(entities, card));
+    obj.elements.forEach((card) => addEntities(entities, card));
   }
   if (obj.badges) {
-    obj.badges.forEach(badge => addEntityId(entities, badge));
+    obj.badges.forEach((badge) => addEntityId(entities, badge));
   }
 };
 
-const computeUsedEntities = config => {
+const computeUsedEntities = (config) => {
   const entities = new Set();
-  config.views.forEach(view => addEntities(entities, view));
+  config.views.forEach((view) => addEntities(entities, view));
   return entities;
 };
 
@@ -99,9 +99,8 @@ export const computeUnusedEntities = (
   const usedEntities = computeUsedEntities(config);
   return Object.keys(hass.states)
     .filter(
-      entity =>
-        !usedEntities.has(entity) &&
-        !EXCLUDED_DOMAINS.includes(entity.split(".", 1)[0])
+      (entity) => !usedEntities.has(entity)
+        && !EXCLUDED_DOMAINS.includes(entity.split(".", 1)[0])
     )
     .sort();
 };
