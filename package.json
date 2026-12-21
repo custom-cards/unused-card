@@ -35,7 +35,7 @@
     "rollup-plugin-terser": "^5.1.1",
     "rollup-plugin-typescript2": "^0.37.0",
     "rollup-plugin-uglify": "^6.0.2",
-    "typescript": "^3.6.2"
+    "typescript": "^7.0.2"
   },
   "scripts": {
     "start": "rollup -c --watch",
