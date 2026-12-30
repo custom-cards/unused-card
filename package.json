@@ -45,6 +45,8 @@
   },
   "resolutions": {
     "minimist": "^1.2.8",
-    "tmp": "0.2.7"
+    "tmp": "0.2.7",
+    "flatted": "3.4.2",
+    "serialize-javascript": "7.1.3"
   }
 }
