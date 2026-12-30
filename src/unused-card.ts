@@ -34,13 +34,12 @@ class UnusedCard extends LitElement {
     root = root && root.querySelector("home-assistant-main");
     const main = root;
     root = root && root.shadowRoot;
-    root =
-      root && root.querySelector("app-drawer-layout partial-panel-resolver");
+    root = root && root.querySelector("app-drawer-layout partial-panel-resolver");
     root = (root && root.shadowRoot) || root;
     root = root && root.querySelector("ha-panel-lovelace");
     root = root && root.shadowRoot;
     root = root && root.querySelector("hui-root");
-    const lovelace = root.lovelace;
+    const { lovelace } = root;
 
     const entities = computeUnusedEntities(this.hass, lovelace.config) as any;
 
@@ -50,13 +49,12 @@ class UnusedCard extends LitElement {
         
       >
         ${entities.map(
-          entity =>
-            html`
+    (entity) => html`
               <div style="padding: 10px 20px;">
                 ${entity}
               </div>
             `
-        )}
+  )}
       </ha-card>
     `;
   }
